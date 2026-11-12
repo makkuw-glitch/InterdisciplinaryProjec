@@ -36,7 +36,6 @@ const discreteData = [
 ];
 
 function createDiscreteDistributionChart() {
-    const ctx = document.getElementById('discreteDistributionChart').getContext('2d');
     const chart = new Chart(ctx)
      if (Math.abs(chart.data.datasets[0].data.reduce((a, b) => a + b, 0) - 1) > 0.0001) {
         alert("The probabilities do not sum to 1. Please check your data.");
