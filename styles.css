@@ -29,12 +29,11 @@ h3 {
 
 /* Style the links inside the dropdown */
 link {
-  color: darkblue;
+  color: green;
   padding: 12px 16px;
-
 }
 
 /* Position the container left to the page */
 link {
-  position: center;
+  position: right;
 }
