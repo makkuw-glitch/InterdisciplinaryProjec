@@ -38,7 +38,7 @@ const discreteData = [
 
 let binomialChartInstance = null;
 
-function binomialChart() {
+function showBiChart() {
 
     // Display the chart
     document.getElementById("binaryChart").style.display = "block";
@@ -46,14 +46,8 @@ function binomialChart() {
     // Get canvas context
     const ctx = document.getElementById("myChart").getContext("2d");
 
-    if (window.myChart) {
-        window.myChart.destroy();
-        window.myChart = null;
-        document.getElementById("binaryChart").style.display = "none"; // Hide the container
-    }
-
     // Create chart
-    else { new Chart(ctx, {
+    { new Chart(ctx, {
                 type: "bar",
                 data: {
                 labels: discreteData.map(item => item.x),
@@ -69,7 +63,13 @@ function binomialChart() {
         })
     }
     ;}
-
+function hideBiChart() {
+    // 1. Only run if a chart currently exists
+    if (binomialChartInstance) {
+        binomialChartInstance.destroy();
+        binomialChartInstance = null;
+        document.getElementById("binaryChart").style.display = "none";
+    }}
 
 const ctx = document.getElementById('bellCurve').getContext('2d');
 
@@ -92,6 +92,8 @@ const ctx = document.getElementById('bellCurve').getContext('2d');
 //}
 
 function generateBellCurve(mean, stdDev, steps = 200) {
+        document.getElementById("binaryChart").style.display = "block";
+
   // Dynamically frame the x-axis to +/- 4 standard deviations
   const minX = mean - 4 * stdDev;
   const maxX = mean + 4 * stdDev;
@@ -109,4 +111,11 @@ function generateBellCurve(mean, stdDev, steps = 200) {
      // Get canvas context
     const ctx = document.getElementById("myCurve").getContext("2d");
 
+}
+
+function calculateNormalDistribution(x, mean, stdDev) {
+        document.getElementById("normalDistribution").style.display = "block";
+
+    const exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
+    return (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(exponent);
 }
