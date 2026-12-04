@@ -36,17 +36,9 @@ const discreteData = [
     {x: 4, p: 0.125}
 ];
 
+let binomialChartInstance = null;
+
 function binomialChart() {
-
-    // Check if probabilities add up to 1
-    const totalProbability = discreteData.reduce(
-        (sum, item) => sum + item.p, 0
-    );
-
-    if (Math.abs(totalProbability - 1) > 0.0001) {
-        alert("The probabilities do not sum to 1. Please check your data.");
-        return;
-    }
 
     // Display the chart
     document.getElementById("binaryChart").style.display = "block";
@@ -54,39 +46,29 @@ function binomialChart() {
     // Get canvas context
     const ctx = document.getElementById("myChart").getContext("2d");
 
+    if (window.myChart) {
+        window.myChart.destroy();
+        window.myChart = null;
+        document.getElementById("binaryChart").style.display = "none"; // Hide the container
+    }
+
     // Create chart
-    new Chart(ctx, {
-        type: "bar",
-        data: {
-            labels: discreteData.map(item => item.x),
-            datasets: [{
+    else { new Chart(ctx, {
+                type: "bar",
+                data: {
+                labels: discreteData.map(item => item.x),
+                datasets: [{
                 label: "Probability",
                 data: discreteData.map(item => item.p),
-                backgroundColor: "skyblue",
+                backgroundColor: "darkblue",
                 borderColor: "blue",
                 borderWidth: 1
+            
             }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                x: {
-                    title: {
-                        display: true,
-                        text: "Number of Successes"
-                    }
-                },
-                y: {
-                    beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: "Probability"
-                    }
-                }
             }
-        }
-    });
-}
+        })
+    }
+    ;}
 
 
 const ctx = document.getElementById('bellCurve').getContext('2d');
@@ -123,7 +105,8 @@ function generateBellCurve(mean, stdDev, steps = 200) {
         
     }
 
-    document.getElementById("binaryChart").style.display = "block";
+    document.getElementById("bellCurve").style.display = "block";
      // Get canvas context
     const ctx = document.getElementById("myCurve").getContext("2d");
+
 }
