@@ -1,28 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head><link href="styles.css" rel="stylesheet" />
-<div class="dropdown">
-   <div class="dropdown-content">
-      <a href="index.html">Home</a>
-       <a href="NormalDistributions.html">Normal Distributions</a>
-         <a href="BinaryDistributions.html">Binary Distributions</a>
-   </div>
-</div>
 
-</head><link rel="stylesheet" href="style.css">
+<head><link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title and CSS file -->
+    <title>Sampling Distributions</title>
+</head>
+
 <body>
-    <h1>Sample Distributions</h1>
-    <p> It is the distribution of all values taken by a statistic (such as a sample mean x̄ or sample proportion p̂) across every possible random sample of the same size (n) from a given population. You must describe the three main components; Center, Spread, Shape.</p>
-    <h3>How to Solve them</h3>
-    <p> It is the distribution of all values taken by a statistic (such as a sample mean x̄ or sample proportion p̂) across every possible random sample of the same size (n) from a given population. You must describe the three main components; Center, Spread, Shape.</p>
-    <button onclick="generateBellCurve(0, 2)">Undo</button>
-<div id="generateBellCurve" style="display: none;">
-    <canvas id="myCurve"></canvas>
-</div>
 
-<!-- Chart.js library -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="NormalDistributions.html">Normal Distributions</a>
+        <a href="BinaryDistributions.html">Binomial Distributions</a>
+        <a href="SampleDistributions.html">Sampling Distributions</a>
+    </nav>
 
+    <!-- Main Heading -->
+    <h1>Sampling Distributions</h1>
 
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Sampling_distribution_of_the_mean.svg/1200px-Sampling_distribution_of_the_mean.svg.png" alt="Sampling Distribution of the Mean" width="600" height="400">
+    <!-- Introduction -->
+    <h2>What is a Sampling Distribution?</h2>
+
+    <p>
+        A sampling distribution is the distribution of all
+        possible values of a statistic, such as a sample mean
+        or sample proportion, from every possible random sample
+        of the same size (n) from a population.
+    </p>
+
+    <!-- Explain the Three Components -->
+    <h2>Three Main Components</h2>
+
+    <h3>1. Center</h3>
+
+    <p>
+        The center describes the mean or expected value
+        of the sampling distribution.
+    </p>
+
+    <p>For a sample mean: μx̄ = μ</p>
+
+    <h3>2. Spread</h3>
+
+    <p>
+        The spread describes how much sample statistics
+        vary from one sample to another.
+    </p>
+
+    <p>For a sample mean: σx̄ = σ / √n</p>
+
+    <h3>3. Shape</h3>
+
+    <p>
+        The shape describes the appearance of the sampling
+        distribution. It is approximately normal when the
+        population is normal or the sample size is sufficiently
+        large under the Central Limit Theorem.
+    </p>
+
+    <hr>
+
+    <!-- Interactive Graph Section -->
+    <h2>Interactive Sampling Distribution Graph</h2>
+
+    <p>
+        Change the population values and sample size to see
+        how the sampling distribution of the sample mean changes.
+    </p>
+
+    <!-- Population Mean Input -->
+    <label for="populationMean">Population Mean (μ):</label>
+    <input type="number" id="populationMean" value="100">
+
+    <br><br>
+
+    <!-- Population Standard Deviation Input -->
+    <label for="populationSD">Population Standard Deviation (σ):</label>
+    <input type="number" id="populationSD" value="20" min="0.01">
+
+    <br><br>
+
+    <!-- Sample Size Input -->
+    <label for="sampleSize">Sample Size (n):</label>
+    <input type="number" id="sampleSize" value="25" min="1" step="1">
+
+    <br><br>
+
+    <!-- Generate Graph Button -->
+    <button onclick="generateSamplingChart()">
+        Generate Graph
+    </button>
+
+    <!-- Display Calculated Values -->
+    <h3>Sampling Distribution Results</h3>
+
+    <p id="samplingCenter">Center: 100</p>
+
+    <p id="samplingSpread">Spread: 4</p>
+
+    <p id="samplingShape">
+        Shape: Approximately Normal (assuming a normal population)
+    </p>
+
+    <!-- Graph Canvas -->
+    <div style="width:100%; max-width:800px;">
+        <canvas id="samplingChart"></canvas>
+    </div>
+
+    <hr>
+
+    <!-- Practice Section -->
+    <h2>Practice Example</h2>
+
+    <p>
+        A population has a mean of 100 and a standard deviation
+        of 20. Random samples of size 25 are selected.
+        Determine the center and spread of the sampling
+        distribution of the sample mean.
+    </p>
+
+    <!-- Show and Hide Answer Button -->
+    <button onclick="showSamplingAnswer()">
+        Show / Hide Answer
+    </button>
+
+    <!-- Answer Display -->
+    <div id="samplingAnswer" style="display:none;">
+
+        <h3>Answer</h3>
+
+        <p><b>Center:</b> μx̄ = 100</p>
+
+        <p><b>Spread:</b> σx̄ = 20 / √25 = 4</p>
+
+        <p>
+            <b>Shape:</b> Approximately normal if the population
+            is normal or the sample size is sufficiently large.
+        </p>
+
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+    <footer>
+    <p> 2026 My Website.com All rights reserved. legal terms, etc</p>
+  </footer>
+
 </body>
+</html>

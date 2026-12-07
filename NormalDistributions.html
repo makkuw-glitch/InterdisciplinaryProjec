@@ -1,25 +1,209 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head><link href="styles.css" rel="stylesheet" />
-<div class="dropdown">
-   <div class="dropdown-content">
-       <a href="index.html">Home</a>
-         <a href="SampleDistributions.html">Sample Distributions</a>
-         <a href="BinaryDistributions.html">Binary Distributions</a>
-   </div>
-</div>
 
-</head><link rel="stylesheet" href="style.css">
+<head><link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Normal Distributions</title>
+
+
+    <!-- Chart.js library for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
 <body>
-    <h1>Normal Distributions</h1>
-<p>Normal Distribution is a type of distribution that includes a sample out of a proportion, where there are many possible outcomes. It uses a continuous, symmetric, mound-shaped, bell-shaped probability density curve described by its mean (μ) and standard deviation (σ), denoted as N(μ, σ). </p> 
-  <h3>How to Solve them</h3>
-    <p> It is the distribution of all values taken by a statistic (such as a sample mean x̄ or sample proportion p̂) across every possible random sample of the same size (n) from a given population. You must describe the three main components; Center, Spread, Shape.</p>
-     <button onclick="calculateNormalDistribution(0, 2)">Normal Distribution</button>
-<div id="calculateNormalDistribution" style="display: none;">
-    <canvas id="myDistribution"></canvas>
-</div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="NormalDistributions.html">Normal Distributions</a>
+        <a href="BinaryDistributions.html">Binomial Distributions</a>
+        <a href="SampleDistributions.html">Sampling Distributions</a>
+    </nav>
 
 
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Sampling_distribution_of_the_mean.svg/1200px-Sampling_distribution_of_the_mean.svg.png" alt="Sampling Distribution of the Mean" width="600" height="400">
+    <!-- Page Heading -->
+    <header>
+        <h1>Normal Distributions</h1>
+        <p id="greetingOutput"></p>
+    </header>
+
+
+    <!-- Introduction -->
+    <section>
+
+        <h2>What is a Normal Distribution?</h2>
+
+        <p>
+            A normal distribution is a continuous probability distribution
+            that has a symmetrical, bell-shaped curve.
+        </p>
+
+        <p>
+            It is described using two values:
+        </p>
+
+        <ul>
+            <li><strong>Mean (μ):</strong> The center or average of the distribution.</li>
+
+            <li><strong>Standard Deviation (σ):</strong> Measures how spread out the data is.</li>
+        </ul>
+
+        <p>
+            A normal distribution is often written as N(μ, σ).
+        </p>
+
+    </section>
+
+
+    <!-- Empirical Rule -->
+    <section>
+
+        <h2>The Empirical Rule (68-95-99.7 Rule)</h2>
+
+        <p>
+            In a normal distribution:
+        </p>
+
+        <ul>
+            <li>About 68% of data falls within 1 standard deviation of the mean.</li>
+
+            <li>About 95% of data falls within 2 standard deviations of the mean.</li>
+
+            <li>About 99.7% of data falls within 3 standard deviations of the mean.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Interactive Calculator -->
+    <section>
+
+        <h2>Interactive Normal Distribution</h2>
+
+        <p>
+            Change the values below to see how the normal distribution
+            graph changes. llq
+        </p>
+
+
+        <!-- Mean Input -->
+        <label for="normalMean">Mean (μ):</label>
+
+        <input
+            type="number"
+            id="normalMean"
+            value="0"
+            step="0.1"
+        >
+
+        <br><br>
+
+
+        <!-- Standard Deviation Input -->
+        <label for="normalSD">Standard Deviation (σ):</label>
+
+        <input
+            type="number"
+            id="normalSD"
+            value="2"
+            min="0.01"
+            step="0.1"
+        >
+
+        <br><br>
+
+
+        <!-- X Value Input -->
+        <label for="normalX">X-Value:</label>
+
+        <input
+            type="number"
+            id="normalX"
+            value="1"
+            step="0.1"
+        >
+
+        <br><br>
+
+
+        <!-- Update Button -->
+        <button onclick="generateBellCurve()">
+            Update Distribution
+        </button>
+
+
+        <!-- Z Score Result -->
+        <h3 id="normalResult">Z-Score:</h3>
+
+
+        <!-- Graph -->
+        <div id="normalDistribution">
+
+            <canvas id="myDistribution"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- Practice Example -->
+    <section>
+
+        <h2>Practice Example</h2>
+
+        <p>
+            A test has a mean score of 80 and a standard deviation of 10.
+            A student receives a score of 90.
+        </p>
+
+        <p><strong>What is the student's z-score?</strong></p>
+
+        <p>
+            Formula:
+            z = (x - μ) / σ
+        </p>
+
+        <p>
+            z = (90 - 80) / 10 = 1
+        </p>
+
+        <p>
+            The student's score is 1 standard deviation above the mean.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>AP Statistics Distribution Project</p>
+        <p>Created for Mr. Abbett</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Automatically create the graph when the page loads -->
+    <script>
+        window.addEventListener("load", function() {
+
+            generateBellCurve();
+
+            if (document.getElementById("greetingOutput")) {
+                setGreeting();
+            }
+
+        });
+    </script>
+<footer>
+    <p> 2026 My Website.com All rights reserved. legal terms, etc</p>
+  </footer>
 </body>
+</html>

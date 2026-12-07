@@ -1,30 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head><link href="styles.css" rel="stylesheet" />
-<div class="dropdown">
-   <div class="dropdown-content">
-               <a href="index.html">Home</a>
-       <a href="NormalDistributions.html">Normal Distributions</a>
-         <a href="SampleDistributions.html">Sample Distributions</a>   </div>
-</div>
 
-</head><link rel="stylesheet" href="style.css">
+<head><link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title and CSS -->
+    <title>Binomial Distributions</title>
+</head>
 
 <body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="NormalDistributions.html">Normal Distributions</a>
+        <a href="BinaryDistributions.html">Binomial Distributions</a>
+        <a href="SampleDistributions.html">Sampling Distributions</a>
+    </nav>
+
     <h1>Binomial Distributions</h1>
-<p>It is a type of distribution that only has two possible outcomes, like heads or tails, success or failure, etc. This type of distribution has to satisfy four conditions to accurately calculate the distribution; BINS.</p>
-    <h3>How to Solve them</h3>
-    <p> It is the distribution of all values taken by a statistic (such as a sample mean x̄ or sample proportion p̂) across every possible random sample of the same size (n) from a given population. You must describe the three main components; Center, Spread, Shape.</p>
-<button onclick="showBiChart()">Click Me</button>
-<button onclick="hideBiChart()">Undo</button>
 
-<div id="binaryChart" style="display: none;">
-    <canvas id="myChart"></canvas>
-</div>
+    <!-- Introduction -->
+    <h2>What is a Binomial Distribution?</h2>
 
-<!-- Chart.js library -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <p>
+        A binomial distribution is a discrete probability
+        distribution that has two possible outcomes for each
+        trial, such as success or failure.
+    </p>
 
-<!-- Your JavaScript file -->
-<script src="script.js"></script>
+    <!-- Explain the BINS conditions -->
+    <h2>BINS Conditions</h2>
+
+    <p><b>B - Binary:</b> There are only two possible outcomes.</p>
+
+    <p><b>I - Independence:</b> Each trial is independent.</p>
+
+    <p><b>N - Number of Trials:</b> There is a fixed number of trials.</p>
+
+    <p><b>S - Same Probability:</b> The probability of success stays the same.</p>
+
+    <hr>
+
+    <!-- Interactive Binomial Calculator -->
+    <h2>Interactive Binomial Calculator</h2>
+
+    <p>
+        Enter the information below to calculate the probability
+        of getting an exact number of successes.
+    </p>
+
+    <!-- Number of trials -->
+    <label for="binomialN">Number of Trials (n):</label>
+    <input type="number" id="binomialN" value="4" min="1" max="50" step="1">
+
+    <br><br>
+
+    <!-- Probability of success -->
+    <label for="binomialP">Probability of Success (p):</label>
+    <input type="number" id="binomialP" value="0.5" min="0" max="1" step="0.01">
+
+    <br><br>
+
+    <!-- Number of successes -->
+    <label for="binomialX">Number of Successes (x):</label>
+    <input type="number" id="binomialX" value="2" min="0" max="4" step="1">
+
+    <br><br>
+
+    <!-- Calculate probability -->
+    <button onclick="calculateBinomial()">
+        Calculate Probability
+    </button>
+
+    <!-- Display the answer -->
+    <h3>Calculation Results</h3>
+
+    <p id="binomialResult">Probability will appear here.</p>
+
+    <hr>
+
+    <!-- Interactive Binomial Graph -->
+    <h2>Binomial Distribution Graph</h2>
+
+    <p>
+        This graph shows the probability of getting each
+        possible number of successes.
+    </p>
+
+    <!-- Button to generate graph -->
+    <button onclick="showBiChart()">
+        Generate Binomial Graph
+    </button>
+
+    <button onclick="hideBiChart()">
+        Hide Graph
+    </button>
+
+    <!-- Graph canvas -->
+    <div id="binaryChart" style="display:none; width:100%; max-width:800px;">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+<footer>
+    <p> 2026 My Website.com All rights reserved. legal terms, etc</p>
+  </footer>
 </body>
+</html>

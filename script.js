@@ -1,121 +1,598 @@
+
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// Dynamic Greeting
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 function setGreeting() {
 
-   let now = new Date(); //built in class in Javascript
-    console.log("i am printing now " +  now.getHours());
-
+    let now = new Date();
     let hours = now.getHours();
-    //Good morning <12
-    //Good afternoon <18
-    //Good evening otherwise
-
     let greeting;
-    if (now.getHours() < 12) {
-    greeting ="Good morning"; 
+
+    if (hours < 12) {
+        greeting = "Good morning";
     }
-    else if (now.getHours() < 18) {
+    else if (hours < 18) {
         greeting = "Good afternoon";
     }
-     else {
+    else {
         greeting = "Good evening";
     }
 
-    console.log(greeting);
     document.getElementById("greetingOutput").textContent = greeting;
-}
 
-window.onload = function() {
+    // load greeting
+window.addEventListener("load", function() {
+
+    if (document.getElementById("greetingOutput")) {
         setGreeting();
+    }
+
+});
 }
 
 
-const discreteData = [
-    {x: 0, p: 0.125},
-    {x: 1, p: 0.25},
-    {x: 2, p: 0.25},
-    {x: 3, p: 0.25},
-    {x: 4, p: 0.125}
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!// Example 2: Normal Distribution
+// Normal Distribution
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+let normalChartInstance = null;
+
+
+// calculates the height of the curve
+function calculateNormalDistribution(x, mean, stdDev) {
+
+    let exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
+    let factor = 1 / (stdDev * Math.sqrt(2 * Math.PI));
+
+    return factor * Math.exp(exponent);
+
+}
+
+// makes the normal graph
+function generateBellCurve() {
+
+    let mean = Number(document.getElementById("normalMean").value);
+    let stdDev = Number(document.getElementById("normalSD").value);
+    let x = Number(document.getElementById("normalX").value);
+
+    // check the numbers
+    if (!Number.isFinite(mean) || !Number.isFinite(stdDev) ||
+        !Number.isFinite(x) || stdDev <= 0) {
+
+        alert("Enter valid numbers. Standard deviation must be above 0.");
+        return;
+    }
+
+    // calculate z score
+    let zScore = (x - mean) / stdDev;
+
+    document.getElementById("normalResult").textContent =
+        "Z-Score: " + zScore.toFixed(3);
+
+    let minX = mean - 4 * stdDev;
+    let maxX = mean + 4 * stdDev;
+
+    let steps = 200;
+    let stepSize = (maxX - minX) / steps;
+
+    let curveData = [];
+
+    // create the points for the graph
+    for (let i = 0; i <= steps; i++) {
+
+        let currentX = minX + i * stepSize;
+
+        let y = calculateNormalDistribution(currentX, mean, stdDev);
+
+        curveData.push({
+            x: currentX,
+            y: y
+        });
+
+    }
+
+    // find the dot
+    let selectedY = calculateNormalDistribution(x, mean, stdDev);
+
+    let canvas = document.getElementById("myDistribution");
+
+    if (!canvas) {
+        return;
+    }
+
+    let ctx = canvas.getContext("2d");
+
+    // remove the old graph
+    if (normalChartInstance) {
+        normalChartInstance.destroy();
+    }
+
+    normalChartInstance = new Chart(ctx, {
+
+        type: "line",
+
+        data: {
+            datasets: [
+
+                {
+                    label: "Normal Distribution",
+                    data: curveData,
+
+                    borderColor: "darkblue",
+                    backgroundColor: "cyan",
+
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    fill: true,
+                    tension: 0.2
+                },
+
+                {
+                    label: "Selected X Value",
+
+                    data: [{
+                        x: x,
+                        y: selectedY
+                    }],
+
+                    backgroundColor: "red",
+                    borderColor: "red",
+                    pointRadius: 7,
+                    showLine: false
+                }
+
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+            parsing: false,
+
+            plugins: {
+                title: {
+                    display: true,
+                    text: "Normal Distribution"
+                }
+            },
+
+            scales: {
+
+                x: {
+                    type: "linear",
+                    title: {
+                        display: true,
+                        text: "X Values"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Probability Density"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+    // load normal graph when page opens
+window.addEventListener("load", function() {
+
+    if (document.getElementById("myDistribution")) {
+        generateBellCurve();
+    }
+});
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+//Binomial Distribution
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 let binomialChartInstance = null;
 
-function showBiChart() {
 
-    // Display the chart
-    document.getElementById("binaryChart").style.display = "block";
+// calculates combinations
+function binomialCoefficient(n, x) {
 
-    // Get canvas context
-    const ctx = document.getElementById("myChart").getContext("2d");
+    let answer = 1;
 
-    // Create chart
-    { new Chart(ctx, {
-                type: "bar",
-                data: {
-                labels: discreteData.map(item => item.x),
-                datasets: [{
-                label: "Probability",
-                data: discreteData.map(item => item.p),
-                backgroundColor: "darkblue",
-                borderColor: "blue",
-                borderWidth: 1
-            
-            }]
-            }
-        })
-    }
-    ;}
-function hideBiChart() {
-    // 1. Only run if a chart currently exists
-    if (binomialChartInstance) {
-        binomialChartInstance.destroy();
-        binomialChartInstance = null;
-        document.getElementById("binaryChart").style.display = "none";
-    }}
-
-const ctx = document.getElementById('bellCurve').getContext('2d');
-
-
-// Example 2: Button Click Event Handling
-// <button onclick="setButtonText()">Click Me</button>
-//    <!-- Display the updated js code in text-->
-//     <div id="buttonClickText"></div>
-
-// Display the current time when a button is clicked
-//function setButtonText() {
-
-    // Get the current date and time
-//    let now = new Date();
-
-    // Display the current time inside the HTML element
-//    document.getElementById("buttonClickText").textContent =
-//        "The Time is " + now.toLocaleTimeString();
-
-//}
-
-function generateBellCurve(mean, stdDev, steps = 200) {
-        document.getElementById("binaryChart").style.display = "block";
-
-  // Dynamically frame the x-axis to +/- 4 standard deviations
-  const minX = mean - 4 * stdDev;
-  const maxX = mean + 4 * stdDev;
-  const stepSize = (maxX - minX) / steps;
-
-  const fullCurve = [];
-  const oneSigmaZone = [];
-  const factor = 1 / (stdDev * Math.sqrt(2 * Math.PI));
-
-    for (let i = 0; i <= steps; i++) { 
-        
+    for (let i = 1; i <= x; i++) {
+        answer = answer * (n - i + 1) / i;
     }
 
-    document.getElementById("bellCurve").style.display = "block";
-     // Get canvas context
-    const ctx = document.getElementById("myCurve").getContext("2d");
+    return answer;
 
 }
 
-function calculateNormalDistribution(x, mean, stdDev) {
-        document.getElementById("normalDistribution").style.display = "block";
 
-    const exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
-    return (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(exponent);
+// calculates the probability
+function binomialProbability(n, p, x) {
+
+    let combination = binomialCoefficient(n, x);
+
+    let success = Math.pow(p, x);
+    let failure = Math.pow(1 - p, n - x);
+
+    return combination * success * failure;
+
+}
+
+
+// gets the inputs and calculates the answer
+function calculateBinomial() {
+
+    let n = Number(document.getElementById("binomialN").value);
+    let p = Number(document.getElementById("binomialP").value);
+    let x = Number(document.getElementById("binomialX").value);
+
+    // check the inputs
+    if (!Number.isInteger(n) || !Number.isInteger(x) ||
+        n < 1 || n > 50 || x < 0 || x > n ||
+        !Number.isFinite(p) || p < 0 || p > 1) {
+
+        alert("Please enter valid binomial values.");
+        return;
+    }
+
+    let probability = binomialProbability(n, p, x);
+
+    document.getElementById("binomialResult").textContent =
+        "P(X = " + x + ") = " + probability.toFixed(6) +
+        " (" + (probability * 100).toFixed(2) + "%)";
+
+    // update graph if it is showing
+    let chartArea = document.getElementById("binaryChart");
+
+    if (chartArea && chartArea.style.display === "block") {
+        showBiChart();
+    }
+
+}
+
+
+// makes the binomial graph
+function showBiChart() {
+
+    let n = Number(document.getElementById("binomialN").value);
+    let p = Number(document.getElementById("binomialP").value);
+    let x = Number(document.getElementById("binomialX").value);
+
+    if (!Number.isInteger(n) || !Number.isInteger(x) ||
+        n < 1 || n > 50 || x < 0 || x > n ||
+        !Number.isFinite(p) || p < 0 || p > 1) {
+
+        alert("Please enter valid binomial values.");
+        return;
+    }
+
+    // show the graph
+    document.getElementById("binaryChart").style.display = "block";
+
+    let discreteData = [];
+
+    // calculate every possible successes
+    for (let i = 0; i <= n; i++) {
+
+        let probability = binomialProbability(n, p, i);
+
+        discreteData.push({
+            x: i,
+            p: probability
+        });
+
+    }
+
+    let canvas = document.getElementById("myChart");
+
+    if (!canvas) {
+        return;
+    }
+
+    let ctx = canvas.getContext("2d");
+
+    if (binomialChartInstance) {
+        binomialChartInstance.destroy();
+    }
+
+    binomialChartInstance = new Chart(ctx, {
+
+        type: "bar",
+
+        data: {
+
+            labels: discreteData.map(item => item.x),
+
+            datasets: [{
+
+                label: "Probability",
+
+                data: discreteData.map(item => item.p),
+
+                // highlight the selected bar
+                backgroundColor: discreteData.map(item =>
+                    item.x === x ? "orange" : "darkblue"
+                ),
+
+                borderColor: "cyan",
+                borderWidth: 1
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+                title: {
+                    display: true,
+                    text: "Binomial Distribution (n = " + n + ", p = " + p + ")"
+                }
+            },
+
+            scales: {
+
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Probability"
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: "Number of Successes"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+// hides the graph
+function hideBiChart() {
+
+    if (binomialChartInstance) {
+        binomialChartInstance.destroy();
+        binomialChartInstance = null;
+    }
+
+    document.getElementById("binaryChart").style.display = "none";
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// Sampling Distribution
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+let samplingChartInstance = null;
+
+
+// calculates the height of the curve
+function calculateSamplingDensity(x, mean, stdDev) {
+
+    let exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
+    let factor = 1 / (stdDev * Math.sqrt(2 * Math.PI));
+
+    return factor * Math.exp(exponent);
+
+}
+
+
+// makes the graph
+function generateSamplingChart() {
+
+    let mean = Number(document.getElementById("populationMean").value);
+    let populationSD = Number(document.getElementById("populationSD").value);
+    let sampleSize = Number(document.getElementById("sampleSize").value);
+
+    // check the inputs
+    if (!Number.isFinite(mean) ||
+        !Number.isFinite(populationSD) ||
+        !Number.isInteger(sampleSize) ||
+        populationSD <= 0 ||
+        sampleSize < 1) {
+
+        alert("Please enter valid values.");
+        return;
+    }
+
+    // center and spread of the sampling distribution
+    let center = mean;
+    let spread = populationSD / Math.sqrt(sampleSize);
+
+    document.getElementById("samplingCenter").textContent =
+        "Center (μx̄): " + center.toFixed(2);
+
+    document.getElementById("samplingSpread").textContent =
+        "Spread (σx̄): " + spread.toFixed(2);
+
+    document.getElementById("samplingShape").textContent =
+        "Shape: Approximately normal if the population is normal or the sample size is sufficiently large.";
+
+    let minX = center - 4 * spread;
+    let maxX = center + 4 * spread;
+
+    let steps = 200;
+    let stepSize = (maxX - minX) / steps;
+
+    let curveData = [];
+
+    // make the points for the graph
+    for (let i = 0; i <= steps; i++) {
+
+        let currentX = minX + i * stepSize;
+
+        let y = calculateSamplingDensity(currentX, center, spread);
+
+        curveData.push({
+            x: currentX,
+            y: y
+        });
+
+    }
+
+    let canvas = document.getElementById("samplingChart");
+
+    if (!canvas) {
+        return;
+    }
+
+    let ctx = canvas.getContext("2d");
+
+    if (samplingChartInstance) {
+        samplingChartInstance.destroy();
+    }
+
+    samplingChartInstance = new Chart(ctx, {
+
+        type: "line",
+
+        data: {
+
+            datasets: [{
+
+                label: "Sampling Distribution of the Mean",
+
+                data: curveData,
+
+                borderColor: "darkblue",
+                backgroundColor: "cyan",
+
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: true,
+                tension: 0.2
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            parsing: false,
+
+            plugins: {
+                title: {
+                    display: true,
+                    text: "Sampling Distribution of the Sample Mean"
+                }
+            },
+
+            scales: {
+
+                x: {
+                    type: "linear",
+                    title: {
+                        display: true,
+                        text: "Sample Mean Values"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Probability Density"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// shows or hides the answer wefigwe
+function showSamplingAnswer() {
+
+    let answer = document.getElementById("samplingAnswer");
+
+    if (answer.style.display === "none") {
+        answer.style.display = "block";
+    }
+    else {
+        answer.style.display = "none";
+    }
+// load sampling graph
+window.addEventListener("load", function() {
+
+    if (document.getElementById("samplingChart")) {
+        generateSamplingChart();
+    }
+
+});
 }
