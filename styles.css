@@ -7,7 +7,7 @@ h1, h3 {
     color: darkblue;
 }
 
-h1, h2, h3, p, ul, li, button{
+h1, h2, h3, p, ul, li, button, img, png, gif, nav, a, label {
   text-align: center;
   max-width: 700px;
   margin-left: auto;
@@ -26,6 +26,11 @@ h3 {
   font-weight: bold;
 }
 
+img, png, gif, nav, a {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 /* Style the links inside the dropdown */
 link {

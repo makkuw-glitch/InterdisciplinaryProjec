@@ -65,7 +65,7 @@ let normalChartInstance = null;
 
 // calculates the height of the curve
 function calculateNormalDistribution(x, mean, stdDev) {
-
+//Math. and stdDev are used to access mathematical functions and constants in JavaScript.
     let exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
     let factor = 1 / (stdDev * Math.sqrt(2 * Math.PI));
 
@@ -83,7 +83,7 @@ function generateBellCurve() {
     // check the numbers
     if (!Number.isFinite(mean) || !Number.isFinite(stdDev) ||
         !Number.isFinite(x) || stdDev <= 0) {
-
+// if the inputs are invalid, alert the user and return
         alert("Enter valid numbers. Standard deviation must be above 0.");
         return;
     }
@@ -100,7 +100,7 @@ function generateBellCurve() {
     let steps = 200;
     let stepSize = (maxX - minX) / steps;
 
-    let curveData = [];
+    let curveData = [  ];
 
     // create the points for the graph
     for (let i = 0; i <= steps; i++) {
@@ -121,10 +121,12 @@ function generateBellCurve() {
 
     let canvas = document.getElementById("myDistribution");
 
+    // the ! operator is used to check if the canvas element exists; if it does not exist, the function will return early and not attempt to draw the graph.
     if (!canvas) {
         return;
     }
 
+    //the ctx variable is used to store the 2D rendering context of the canvas element, which is used to draw shapes, text, and images on the canvas.
     let ctx = canvas.getContext("2d");
 
     // remove the old graph
@@ -149,6 +151,7 @@ function generateBellCurve() {
                     borderWidth: 2,
                     pointRadius: 0,
                     fill: true,
+                    //tension is used to control the smoothness of the curve; a value of 0.2 creates a slightly curved line.
                     tension: 0.2
                 },
 
@@ -169,20 +172,22 @@ function generateBellCurve() {
             ]
         },
 
+        // allows to customize the behavior and appearance of the chart, including responsiveness, parsing, plugins, and scales.
         options: {
-
+            //responsive allows the chart to adjust its size and layout based on the available space in the container or viewport.
             responsive: true,
+            //parsing allows to control how the data is interpreted and displayed on the chart. 
             parsing: false,
-
+//plugins allows to add additional functionality and features to the chart; titles, legends, etc
             plugins: {
                 title: {
                     display: true,
                     text: "Normal Distribution"
                 }
             },
-
+//scales allows to customize the axes of the chart, including their type, title, and other properties.
             scales: {
-
+                //x allows to customize the x-axis of the chart, including its type and title.
                 x: {
                     type: "linear",
                     title: {
@@ -190,7 +195,7 @@ function generateBellCurve() {
                         text: "X Values"
                     }
                 },
-
+                //y allows to customize the y-axis of the chart, like the title.
                 y: {
                     beginAtZero: true,
                     title: {
@@ -268,11 +273,11 @@ function calculateBinomial() {
     let p = Number(document.getElementById("binomialP").value);
     let x = Number(document.getElementById("binomialX").value);
 
-    // check the inputs
+    // check the inputs if the integers are valid and within the range
     if (!Number.isInteger(n) || !Number.isInteger(x) ||
         n < 1 || n > 50 || x < 0 || x > n ||
         !Number.isFinite(p) || p < 0 || p > 1) {
-
+    // if the inputs are invalid, alert the user and return
         alert("Please enter valid binomial values.");
         return;
     }
@@ -299,11 +304,11 @@ function showBiChart() {
     let n = Number(document.getElementById("binomialN").value);
     let p = Number(document.getElementById("binomialP").value);
     let x = Number(document.getElementById("binomialX").value);
-
+// check the inputs if the integers are valid and within the range
     if (!Number.isInteger(n) || !Number.isInteger(x) ||
         n < 1 || n > 50 || x < 0 || x > n ||
         !Number.isFinite(p) || p < 0 || p > 1) {
-
+    // if the inputs are invalid, alert the user and return
         alert("Please enter valid binomial values.");
         return;
     }
@@ -338,17 +343,11 @@ function showBiChart() {
     }
 
     binomialChartInstance = new Chart(ctx, {
-
         type: "bar",
-
         data: {
-
             labels: discreteData.map(item => item.x),
-
             datasets: [{
-
                 label: "Probability",
-
                 data: discreteData.map(item => item.p),
 
                 // highlight the selected bar
@@ -358,16 +357,11 @@ function showBiChart() {
 
                 borderColor: "cyan",
                 borderWidth: 1
-
             }]
-
         },
-
         options: {
-
             responsive: true,
-
-            plugins: {
+        plugins: {
                 title: {
                     display: true,
                     text: "Binomial Distribution (n = " + n + ", p = " + p + ")"
@@ -439,9 +433,9 @@ let samplingChartInstance = null;
 
 // calculates the height of the curve
 function calculateSamplingDensity(x, mean, stdDev) {
-
-    let exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
+//Math. is used to access mathematical functions and constants in JavaScript.
     let factor = 1 / (stdDev * Math.sqrt(2 * Math.PI));
+    let exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
 
     return factor * Math.exp(exponent);
 
